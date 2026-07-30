@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>20天减脂工作台</title>
+  <style>:root{
+  --bg:#f0f2f5;
+  --card:#ffffff;
+  --primary:#ff6b6b;
+  --primary-dark:#ee5a52;
+  --primary-light:#ffe8e8;
+  --accent:#4ecdc4;
+  --text:#2d3436;
+  --text-light:#636e72;
+  --text-muted:#b2bec3;
+  --border:#ecf0f1;
+  --success:#00b894;
+  --warning:#fdcb6e;
+  --rest:#a29bfe;
+  --shadow:0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg:0 4px 20px rgba(0,0,0,0.1);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:80px}
+
+/* 顶部 */
+.header{background:linear-gradient(135deg,#ff6b6b 0%,#ee5a52 100%);color:#fff;padding:18px 18px 14px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow-lg)}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.header-top h1{font-size:20px;font-weight:700}
+.goal-tag{background:rgba(255,255,255,0.25);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.header-info{display:flex;align-items:center;gap:8px;font-size:13px;opacity:0.95;margin-bottom:10px}
+.day-badge{background:rgba(255,255,255,0.25);padding:2px 10px;border-radius:12px;font-weight:600}
+.rest-tag{background:#6c5ce7;padding:2px 10px;border-radius:12px;font-weight:600}
+.progress-wrap{display:flex;align-items:center;gap:10px}
+.progress-bar{flex:1;height:6px;background:rgba(255,255,255,0.3);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:#fff;border-radius:3px;width:0;transition:width 0.5s}
+.progress-text{font-size:12px;opacity:0.9}
+
+/* 标签栏 */
+.tab-bar{display:flex;background:#fff;position:sticky;top:0;z-index:9;box-shadow:0 1px 8px rgba(0,0,0,0.05)}
+.tab-btn{flex:1;background:none;border:none;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--text-muted);font-size:11px;transition:all 0.2s;border-bottom:2px solid transparent}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-icon{font-size:18px}
+
+/* 内容 */
+.main-content{padding:14px}
+.tab-page{display:none;animation:fadeIn 0.3s}
+.tab-page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 卡片 */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-title{font-size:16px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.card-sub{font-size:12px;color:var(--text-muted);margin-bottom:12px}
+
+/* 清单 */
+.checklist{list-style:none}
+.checklist li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.checklist li:last-child{border-bottom:none}
+.checklist li .ck-box{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:13px;color:#fff}
+.checklist li.done .ck-box{background:var(--success);border-color:var(--success)}
+.checklist li.done .ck-text{color:var(--text-muted);text-decoration:line-through}
+.ck-text{flex:1;font-size:14px}
+.ck-icon{font-size:18px}
+.checklist-summary{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.checklist-summary span{font-size:12px;color:var(--text-light);display:block;margin-bottom:6px}
+.mini-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.mini-bar>div{height:100%;background:var(--success);border-radius:3px;transition:width 0.4s}
+
+/* 运动预览 */
+.workout-preview{margin:10px 0}
+.wp-item{display:flex;justify-content:space-between;padding:8px 10px;background:var(--bg);border-radius:8px;margin-bottom:6px;font-size:13px}
+.wp-item .wp-name{font-weight:600}
+.wp-item .wp-target{color:var(--text-light)}
+
+/* 按钮 */
+.btn-primary{display:block;width:100%;background:var(--primary);color:#fff;border:none;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;margin-top:10px;transition:all 0.2s}
+.btn-primary:active{transform:scale(0.98);background:var(--primary-dark)}
+.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;flex:1}
+.btn-outline:active{background:var(--primary-light)}
+.btn-danger{background:#fff;color:#e74c3c;border:1.5px solid #e74c3c;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;flex:1}
+.data-btns{display:flex;gap:8px;margin-top:8px}
+
+/* 心得 */
+#todayNote{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;resize:vertical;margin-top:8px}
+
+/* 运动打卡 */
+.workout-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;transition:all 0.2s}
+.workout-item.done{border-color:var(--success);background:#f0fff8}
+.wi-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.wi-left{display:flex;align-items:center;gap:8px}
+.wi-check{width:24px;height:24px;border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;font-size:12px;color:#fff;flex-shrink:0}
+.workout-item.done .wi-check{background:var(--success);border-color:var(--success)}
+.wi-name{font-weight:600;font-size:14px}
+.wi-target{font-size:12px;color:var(--text-muted)}
+.wi-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wi-input{display:flex;flex-direction:column;gap:3px}
+.wi-input label{font-size:11px;color:var(--text-muted)}
+.wi-input input{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px}
+.wi-input input:focus{outline:none;border-color:var(--primary)}
+.wi-feel{grid-column:span 2}
+.wi-feel select{border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:13px;background:#fff;width:100%}
+.workout-total{margin-top:12px;padding:10px;background:var(--primary-light);border-radius:10px;text-align:center;font-size:13px;font-weight:600;color:var(--primary-dark)}
+
+/* 简单运动选择 */
+.workout-simple-item{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--border);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;background:#fff}
+.workout-simple-item.selected{border-color:var(--primary);background:var(--primary-light)}
+.workout-simple-item.done{border-color:var(--success);background:#f0fff8}
+.wsi-radio{width:22px;height:22px;border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.workout-simple-item.selected .wsi-radio{border-color:var(--primary)}
+.dot-fill{width:12px;height:12px;background:var(--primary);border-radius:50%}
+.workout-simple-item.done .wsi-radio{border-color:var(--success)}
+.workout-simple-item.done .dot-fill{background:var(--success)}
+.wsi-icon{font-size:26px}
+.wsi-info{flex:1}
+.wsi-name{font-weight:600;font-size:15px}
+.wsi-desc{font-size:12px;color:var(--text-muted)}
+.wsi-check{width:28px;height:28px;border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0;transition:all 0.2s}
+.wsi-check.checked{background:var(--success);border-color:var(--success)}
+
+/* 体重 */
+.weight-input-row{display:flex;gap:6px;margin-bottom:14px}
+.weight-input-row input{flex:1;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:14px}
+.weight-input-row input:focus{outline:none;border-color:var(--primary)}
+.weight-input-row input[type=time]{flex:0 0 auto}
+.weight-current{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:14px}
+.weight-stat{background:var(--bg);border-radius:10px;padding:10px 6px;text-align:center}
+.ws-label{display:block;font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.ws-value{display:block;font-size:16px;font-weight:700;color:var(--primary)}
+
+/* 睡眠 */
+.sleep-input-row{display:flex;align-items:flex-end;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sleep-input-row label{display:flex;flex-direction:column;font-size:12px;color:var(--text-muted);gap:3px}
+.sleep-input-row input{border:1px solid var(--border);border-radius:8px;padding:8px;font-size:13px}
+.sleep-input-row .btn-primary{flex:0 0 auto;width:auto;padding:8px 16px;margin:0}
+.sleep-stats{display:flex;gap:10px;margin-bottom:12px}
+.sleep-stat{flex:1;background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.ss-label{display:block;font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.ss-value{display:block;font-size:16px;font-weight:700;color:var(--accent)}
+
+/* 饮食 */
+.diet-row{display:flex;gap:10px;margin-bottom:10px}
+.diet-item{flex:1;display:flex;flex-direction:column;gap:4px}
+.diet-item.full{margin-bottom:10px}
+.diet-label{font-size:12px;color:var(--text-muted)}
+.diet-item select,.diet-item input{border:1px solid var(--border);border-radius:8px;padding:8px;font-size:13px}
+.water-cups{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.water-cup{width:18px;height:22px;border:1.5px solid var(--accent);border-radius:3px;cursor:pointer}
+.water-cup.filled{background:var(--accent)}
+
+/* 围度 */
+.measure-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.measure-item{display:flex;flex-direction:column;gap:3px}
+.measure-item span{font-size:11px;color:var(--text-muted)}
+.measure-item input{border:1px solid var(--border);border-radius:6px;padding:6px;font-size:13px}
+.measure-history{margin-top:12px}
+.mh-row{display:flex;gap:8px;padding:8px;background:var(--bg);border-radius:8px;margin-bottom:6px;font-size:12px;flex-wrap:wrap}
+.mh-row strong{color:var(--primary)}
+
+/* 图表 */
+.chart-box{margin-top:10px;height:200px;position:relative}
+
+/* 总览 */
+.overview-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ov-stat{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.ov-label{display:block;font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.ov-value{display:block;font-size:18px;font-weight:700;color:var(--primary)}
+
+/* 日历 */
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.cal-cell{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;cursor:pointer;border:2px solid transparent;position:relative}
+.cal-cell .cal-d{font-weight:600;font-size:12px}
+.cal-cell .cal-l{font-size:9px;color:var(--text-muted)}
+.cal-cell.done{background:#f0fff8;color:var(--success);border-color:var(--success)}
+.cal-cell.today{border-color:var(--primary);background:var(--primary-light)}
+.cal-cell.rest{background:#f0f0ff;color:var(--rest)}
+.cal-cell.future{background:var(--bg);color:var(--text-muted)}
+.cal-cell.miss{background:#fff0f0;color:#e74c3c}
+.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--text-light)}
+.calendar-legend span{display:flex;align-items:center;gap:4px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.done{background:var(--success)}
+.dot.today{background:var(--primary)}
+.dot.rest{background:var(--rest)}
+.dot.future{background:var(--border)}
+
+/* 徽章 */
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.badge .b-icon{font-size:28px;display:block;margin-bottom:4px;filter:grayscale(1);opacity:0.4}
+.badge.unlocked .b-icon{filter:none;opacity:1}
+.badge .b-name{font-size:12px;font-weight:600;color:var(--text-light)}
+.badge.unlocked .b-name{color:var(--primary)}
+.badge .b-desc{font-size:10px;color:var(--text-muted);margin-top:2px}
+
+/* 指南 */
+.guide-section{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.guide-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.guide-section h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--primary)}
+.info-table{width:100%;font-size:13px}
+.info-table td{padding:6px 0;border-bottom:1px solid var(--border)}
+.info-table td:first-child{color:var(--text-muted);width:40%}
+.info-table td:last-child{font-weight:600;text-align:right}
+.guide-list{list-style:none;padding-left:0}
+.guide-list li{padding:6px 0 6px 18px;position:relative;font-size:13px}
+.guide-list li:before{content:"✓";position:absolute;left:0;color:var(--success);font-weight:700}
+.guide-list.warning li:before{content:"!";color:var(--primary)}
+.week-block{margin-bottom:14px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.week-head{padding:10px 12px;font-weight:700;font-size:13px;color:#fff}
+.week-head.week1{background:linear-gradient(90deg,#4ecdc4,#44b8ac)}
+.week-head.week2{background:linear-gradient(90deg,#ffa502,#ff7f00)}
+.week-head.week3{background:linear-gradient(90deg,#ee5a52,#d63031)}
+.workout-table{width:100%;font-size:12px}
+.workout-table th{background:var(--bg);padding:6px;text-align:left;font-weight:600;color:var(--text-muted)}
+.workout-table td{padding:6px;border-bottom:1px solid var(--border)}
+.workout-table tr:last-child td{border-bottom:none}
+.intensity-table{width:100%;font-size:12px}
+.intensity-table th{background:var(--bg);padding:6px;text-align:left;font-weight:600;color:var(--text-muted)}
+.intensity-table td{padding:6px;border-bottom:1px solid var(--border)}
+
+/* Toast */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(45,52,54,0.92);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:all 0.3s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 响应式 */
+@media(max-width:360px){
+  .weight-current{grid-template-columns:1fr 1fr}
+  .measure-grid{grid-template-columns:1fr 1fr}
+  .badges{grid-template-columns:1fr}
+}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== 顶部 ===== -->
+  <header class="header">
+    <div class="header-top">
+      <h1>20天减脂计划</h1>
+      <div class="goal-tag">68.65kg → 60kg</div>
+    </div>
+    <div class="header-info">
+      <span id="currentDate"></span>
+      <span class="day-badge" id="dayBadge">第1天</span>
+      <span class="rest-tag" id="restTag" style="display:none">休息日</span>
+    </div>
+    <!-- 进度条 -->
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
+      <span class="progress-text" id="progressText">0/20 天</span>
+    </div>
+  </header>
+
+  <!-- ===== 标签栏 ===== -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="today"><span class="tab-icon">📋</span><span>今日清单</span></button>
+    <button class="tab-btn" data-tab="checkin"><span class="tab-icon">✅</span><span>运动打卡</span></button>
+    <button class="tab-btn" data-tab="body"><span class="tab-icon">⚖️</span><span>体重记录</span></button>
+    <button class="tab-btn" data-tab="overview"><span class="tab-icon">📊</span><span>总览</span></button>
+    <button class="tab-btn" data-tab="guide"><span class="tab-icon">📖</span><span>指南</span></button>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ============ 今日清单 ============ -->
+    <section class="tab-page active" id="page-today">
+      <div class="card">
+        <div class="card-title">📅 今日九件事</div>
+        <p class="card-sub" id="todaySub">坚持就是胜利，今天也要加油</p>
+        <ul class="checklist" id="dailyChecklist"></ul>
+        <div class="checklist-summary">
+          <span id="checklistProgress">完成 0/9</span>
+          <div class="mini-bar"><div id="checklistBar"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔥 今日运动</div>
+        <div id="todayWorkoutPreview" class="workout-preview"></div>
+        <button class="btn-primary" onclick="switchTab('checkin')">去打卡 →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📝 今日心得</div>
+        <textarea id="todayNote" placeholder="记录今天的感受、困难、成就..." rows="3"></textarea>
+      </div>
+    </section>
+
+    <!-- ============ 运动打卡 ============ -->
+    <section class="tab-page" id="page-checkin">
+      <div class="card">
+        <div class="card-title">💪 今日运动</div>
+        <p class="card-sub" id="checkinSub">选择今天的运动，完成后打勾</p>
+        <div id="workoutList" class="workout-simple"></div>
+      </div>
+
+      <div class="card" id="restCard" style="display:none">
+        <div class="card-title">🛌 休息日</div>
+        <p class="card-sub">今天是休息日，好好放松恢复身体。可以散散步或做点轻度拉伸。</p>
+      </div>
+    </section>
+
+    <!-- ============ 身体记录 ============ -->
+    <section class="tab-page" id="page-body">
+      <div class="card">
+        <div class="card-title">⚖️ 每日体重</div>
+        <p class="card-sub">每天同一时间（建议晨起排尿后）测量</p>
+        <div class="weight-input-row">
+          <input type="number" id="weightInput" placeholder="体重 kg" step="0.01" min="40" max="100">
+          <input type="time" id="weightTime">
+          <button class="btn-primary" onclick="saveWeight()">记录</button>
+        </div>
+        <div class="weight-current">
+          <div class="weight-stat">
+            <span class="ws-label">今日</span>
+            <span class="ws-value" id="wToday">—</span>
+          </div>
+          <div class="weight-stat">
+            <span class="ws-label">起始</span>
+            <span class="ws-value">68.65</span>
+          </div>
+          <div class="weight-stat">
+            <span class="ws-label">已减</span>
+            <span class="ws-value" id="wLost">—</span>
+          </div>
+          <div class="weight-stat">
+            <span class="ws-label">距目标</span>
+            <span class="ws-value" id="wToGoal">8.65</span>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="weightChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ============ 总览 ============ -->
+    <section class="tab-page" id="page-overview">
+      <div class="card">
+        <div class="card-title">📈 减重进度</div>
+        <div class="overview-stats">
+          <div class="ov-stat"><span class="ov-label">起始体重</span><span class="ov-value">68.65kg</span></div>
+          <div class="ov-stat"><span class="ov-label">当前体重</span><span class="ov-value" id="ovCurrent">—</span></div>
+          <div class="ov-stat"><span class="ov-label">已减</span><span class="ov-value" id="ovLost">—</span></div>
+          <div class="ov-stat"><span class="ov-label">目标</span><span class="ov-value">60.0kg</span></div>
+        </div>
+        <div class="chart-box"><canvas id="overviewWeightChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📅 20天打卡日历</div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="calendar-legend">
+          <span><i class="dot done"></i>已完成</span>
+          <span><i class="dot today"></i>今天</span>
+          <span><i class="dot rest"></i>休息日</span>
+          <span><i class="dot future"></i>未来</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 运动统计</div>
+        <div class="overview-stats">
+          <div class="ov-stat"><span class="ov-label">累计运动天数</span><span class="ov-value" id="ovWorkoutDays">0</span></div>
+          <div class="ov-stat"><span class="ov-label">累计运动时长</span><span class="ov-value" id="ovWorkoutMin">0min</span></div>
+          <div class="ov-stat"><span class="ov-label">累计消耗</span><span class="ov-value" id="ovCalories">0kcal</span></div>
+          <div class="ov-stat"><span class="ov-label">完成率</span><span class="ov-value" id="ovRate">0%</span></div>
+        </div>
+        <div class="chart-box"><canvas id="workoutChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⭐ 阶段徽章</div>
+        <div class="badges" id="badges"></div>
+      </div>
+    </section>
+
+    <!-- ============ 指南 ============ -->
+    <section class="tab-page" id="page-guide">
+      <div class="card">
+        <div class="card-title">📋 计划说明</div>
+        <div class="guide-section">
+          <h3>基本信息</h3>
+          <table class="info-table">
+            <tr><td>性别/年龄</td><td>女 / 29岁</td></tr>
+            <tr><td>身高</td><td>162cm</td></tr>
+            <tr><td>起始体重</td><td>68.65kg</td></tr>
+            <tr><td>目标体重</td><td>60kg</td></tr>
+            <tr><td>减重目标</td><td>8.65kg / 20天</td></tr>
+            <tr><td>开始日期</td><td>7月30日</td></tr>
+            <tr><td>结束日期</td><td>8月18日</td></tr>
+          </table>
+        </div>
+        <div class="guide-section">
+          <h3>饮食规则</h3>
+          <ul class="guide-list">
+            <li>每天只吃<strong>一餐</strong>（午餐或晚餐任选）</li>
+            <li>只喝<strong>温水</strong>，不喝冷水、饮料、茶、咖啡</li>
+            <li>那一餐以高蛋白+蔬菜为主，少油少盐</li>
+            <li>每天饮水 <strong>2000ml+</strong>（约8杯）</li>
+          </ul>
+        </div>
+        <div class="guide-section">
+          <h3>休息日</h3>
+          <p>第 <strong>7天 / 14天 / 20天</strong> 为休息日，不安排运动，让身体恢复。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏃 运动方案</div>
+        <p class="card-sub">每天选择爬山或跳绳其中一项完成即可</p>
+        <div class="week-block">
+          <div class="week-head week1">第1周（第1-6天）· 适应期</div>
+          <table class="workout-table">
+            <thead><tr><th>项目</th><th>建议</th><th>强度</th></tr></thead>
+            <tbody>
+              <tr><td>⛰️ 爬山</td><td>30-40分钟，缓坡为主</td><td>轻松</td></tr>
+              <tr><td>🤸 跳绳</td><td>500-800个，分几组完成</td><td>轻松</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="week-block">
+          <div class="week-head week2">第2周（第8-13天）· 强化期</div>
+          <table class="workout-table">
+            <thead><tr><th>项目</th><th>建议</th><th>强度</th></tr></thead>
+            <tbody>
+              <tr><td>⛰️ 爬山</td><td>40-60分钟，可增加坡度</td><td>中等</td></tr>
+              <tr><td>🤸 跳绳</td><td>1000-1500个，加快节奏</td><td>中等</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="week-block">
+          <div class="week-head week3">第3周（第15-19天）· 冲刺期</div>
+          <table class="workout-table">
+            <thead><tr><th>项目</th><th>建议</th><th>强度</th></tr></thead>
+            <tbody>
+              <tr><td>⛰️ 爬山</td><td>60分钟+，挑战陡坡</td><td>较高</td></tr>
+              <tr><td>🤸 跳绳</td><td>1500-2000个，间歇快跳</td><td>高</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚡ 运动强度参考</div>
+        <table class="intensity-table">
+          <thead><tr><th>强度</th><th>心率</th><th>感受</th><th>适用</th></tr></thead>
+          <tbody>
+            <tr><td>轻松</td><td>90-110</td><td>微微出汗，能正常说话</td><td>第1周</td></tr>
+            <tr><td>中等</td><td>110-130</td><td>出汗较多，能说短句</td><td>第2周</td></tr>
+            <tr><td>较高</td><td>130-150</td><td>大汗，说话困难</td><td>第3周</td></tr>
+            <tr><td>高</td><td>150-170</td><td>气喘吁吁，无法说话</td><td>冲刺</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚠️ 注意事项</div>
+        <ul class="guide-list warning">
+          <li>如出现头晕、心慌、乏力，立即停止并补充温水</li>
+          <li>每天保证 7-8 小时睡眠</li>
+          <li>运动前后做热身和拉伸</li>
+          <li>记录数据要真实，不要为了数字委屈身体</li>
+          <li>每天一餐要保证营养，不要完全断食</li>
+          <li>体重有波动是正常的，关注趋势而非单日</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🗂️ 数据管理</div>
+        <div class="data-btns">
+          <button class="btn-outline" onclick="exportData()">导出数据</button>
+          <button class="btn-outline" onclick="importData()">导入数据</button>
+          <button class="btn-danger" onclick="resetData()">重置全部</button>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>// ============ 配置 ============
+const START_DATE = new Date('2026-07-30'); // 计划开始日期
+const PLAN_DAYS = 20;
+const REST_DAYS = [7, 14, 20]; // 休息日（第N天）
+const START_WEIGHT = 68.65;
+const GOAL_WEIGHT = 60.0;
+
+// 今日清单
+const DAILY_TASKS = [
+  {id:'water', icon:'💧', text:'喝温水2000ml以上'},
+  {id:'meal', icon:'🍽️', text:'只吃一餐（午餐或晚餐）'},
+  {id:'workout', icon:'🏃', text:'完成今日运动打卡'},
+  {id:'weight', icon:'⚖️', text:'晨起测量体重并记录'},
+  {id:'stretch', icon:'🧘', text:'运动前后拉伸10分钟'},
+  {id:'warmwater', icon:'🚫', text:'只喝温水，不喝冷饮'},
+  {id:'note', icon:'📝', text:'写下今日心得感受'},
+  {id:'photo', icon:'📷', text:'拍一张今日状态照'},
+  {id:'noprogress', icon:'🚫', text:'不偷看体重数字焦虑'},
+];
+
+// 运动选项（每天选一项，打勾即可）
+const WORKOUT_OPTIONS = [
+  {id:'climb', name:'爬山', icon:'⛰️', desc:'户外爬山/徒步'},
+  {id:'rope', name:'跳绳', icon:'🤸', desc:'跳绳'},
+  {id:'rest_light', name:'散步', icon:'🚶', desc:'休息日轻度活动'},
+];
+
+// 徽章
+const BADGES = [
+  {id:'b1', icon:'🌟', name:'初心态', desc:'开始第1天', cond:(d)=>d>=1},
+  {id:'b3', icon:'🎯', name:'小坚持', desc:'完成3天', cond:(d)=>d>=3},
+  {id:'b7', icon:'🏆', name:'一周王', desc:'完成7天', cond:(d)=>d>=7},
+  {id:'b10', icon:'💪', name:'过半程', desc:'完成10天', cond:(d)=>d>=10},
+  {id:'b14', icon:'🔥', name:'两周火', desc:'完成14天', cond:(d)=>d>=14},
+  {id:'b20', icon:'👑', name:'达成者', desc:'完成20天', cond:(d)=>d>=20},
+];
+
+// ============ 数据存储 ============
+const STORE_KEY = 'fitness20_data';
+
+function loadData(){
+  try{
+    const d = localStorage.getItem(STORE_KEY);
+    if(d) return JSON.parse(d);
+  }catch(e){}
+  return {
+    startDate: START_DATE.toISOString().slice(0,10),
+    weights: [], // {date, weight, time}
+    sleeps: [], // {date, start, end, hours}
+    workouts: {}, // {dayNum: [{name, done, value, sets, feel}]}
+    checklist: {}, // {date: [taskIds]}
+    notes: {}, // {date: text}
+    diets: {}, // {date: {mealType, mealContent, waterCups}}
+    measures: [], // {date, waist, hip, thigh, arm, chest}
+  };
+}
+
+function saveData(){
+  localStorage.setItem(STORE_KEY, JSON.stringify(DB));
+}
+
+let DB = loadData();
+
+// ============ 日期工具 ============
+function dateKey(d){
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function todayKey(){return dateKey(new Date())}
+function dayDiff(d1, d2){
+  const a = new Date(d1.slice(0,4), d1.slice(5,7)-1, d1.slice(8,10));
+  const b = new Date(d2.slice(0,4), d2.slice(5,7)-1, d2.slice(8,10));
+  return Math.round((b-a)/(86400000));
+}
+function currentDayNum(){
+  const start = DB.startDate || dateKey(START_DATE);
+  const diff = dayDiff(start, todayKey());
+  return diff >= 0 ? diff + 1 : 0;
+}
+function isRestDay(dayNum){return REST_DAYS.includes(dayNum)}
+function currentWeek(dayNum){
+  if(dayNum<=6) return 1;
+  if(dayNum<=13) return 2;
+  return 3;
+}
+function formatDate(d){
+  const days=['日','一','二','三','四','五','六'];
+  return `${d.getMonth()+1}月${d.getDate()}日 周${days[d.getDay()]}`;
+}
+
+// ============ Toast ============
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+// ============ 标签切换 ============
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('.tab-page').forEach(p=>p.classList.toggle('active', p.id==='page-'+name));
+  if(name==='overview') renderOverview();
+  if(name==='checkin') renderWorkoutList();
+}
+
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click', ()=>switchTab(b.dataset.tab));
+});
+
+// ============ 初始化顶部 ============
+function initHeader(){
+  const now = new Date();
+  document.getElementById('currentDate').textContent = formatDate(now);
+  const dayNum = currentDayNum();
+  const badge = document.getElementById('dayBadge');
+  const restTag = document.getElementById('restTag');
+  if(dayNum>0 && dayNum<=PLAN_DAYS){
+    badge.textContent = `第${dayNum}天`;
+    if(isRestDay(dayNum)){restTag.style.display='inline-block'}
+    else{restTag.style.display='none'}
+  }else if(dayNum>PLAN_DAYS){
+    badge.textContent = '已结束';
+  }else{
+    badge.textContent = '未开始';
+  }
+  // 进度
+  const doneDays = Math.min(Math.max(dayNum,0), PLAN_DAYS);
+  const pct = (doneDays/PLAN_DAYS)*100;
+  document.getElementById('planProgress').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `${doneDays}/${PLAN_DAYS} 天`;
+}
+
+// ============ 今日清单 ============
+function renderChecklist(){
+  const dayNum = currentDayNum();
+  const sub = document.getElementById('todaySub');
+  if(dayNum<=0){sub.textContent='计划尚未开始，7月30日正式启动'}
+  else if(dayNum>PLAN_DAYS){sub.textContent='20天计划已完成，恭喜！'}
+  else if(isRestDay(dayNum)){sub.textContent=`第${dayNum}天 休息日，好好放松恢复`}
+  else{sub.textContent=`第${dayNum}天 · 第${currentWeek(dayNum)}周 · 继续加油！`}
+
+  const key = todayKey();
+  const done = DB.checklist[key] || [];
+  const ul = document.getElementById('dailyChecklist');
+  ul.innerHTML = '';
+  DAILY_TASKS.forEach(t=>{
+    const isDone = done.includes(t.id);
+    const li = document.createElement('li');
+    li.className = isDone?'done':'';
+    li.innerHTML = `<span class="ck-box">${isDone?'✓':''}</span><span class="ck-icon">${t.icon}</span><span class="ck-text">${t.text}</span>`;
+    li.addEventListener('click', ()=>toggleChecklist(t.id));
+    ul.appendChild(li);
+  });
+  const cnt = done.length;
+  document.getElementById('checklistProgress').textContent = `完成 ${cnt}/9`;
+  document.getElementById('checklistBar').style.width = (cnt/9*100)+'%';
+
+  // 心得
+  document.getElementById('todayNote').value = DB.notes[key] || '';
+  document.getElementById('todayNote').oninput = (e)=>{
+    DB.notes[key] = e.target.value;
+    saveData();
+  };
+}
+
+function toggleChecklist(id){
+  const key = todayKey();
+  if(!DB.checklist[key]) DB.checklist[key] = [];
+  const arr = DB.checklist[key];
+  const i = arr.indexOf(id);
+  if(i>=0) arr.splice(i,1);
+  else arr.push(id);
+  saveData();
+  renderChecklist();
+}
+
+// ============ 今日运动预览 ============
+function renderTodayPreview(){
+  const dayNum = currentDayNum();
+  const box = document.getElementById('todayWorkoutPreview');
+  if(dayNum<=0){box.innerHTML='<p class="card-sub">计划7月30日开始</p>';return}
+  if(dayNum>PLAN_DAYS){box.innerHTML='<p class="card-sub">计划已完成</p>';return}
+  if(isRestDay(dayNum)){
+    box.innerHTML = `<div class="wp-item" style="background:#f0f0ff"><span class="wp-name">🛌 休息日</span><span class="wp-target">恢复身体</span></div>`;
+    return;
+  }
+  // 显示今日已选运动
+  const today = DB.workouts[dayNum];
+  if(today && today.selected){
+    const opt = WORKOUT_OPTIONS.find(o=>o.id===today.selected);
+    box.innerHTML = `<div class="wp-item"><span class="wp-name">${opt.icon} ${opt.name}</span><span class="wp-target">${today.done?'✓ 已完成':'未完成'}</span></div>`;
+  }else{
+    box.innerHTML = `<div class="wp-item"><span class="wp-name">⛰️ 爬山 / 🤸 跳绳</span><span class="wp-target">点击选择</span></div>`;
+  }
+}
+
+// ============ 运动打卡 ============
+function renderWorkoutList(){
+  const dayNum = currentDayNum();
+  const sub = document.getElementById('checkinSub');
+  const box = document.getElementById('workoutList');
+  const restCard = document.getElementById('restCard');
+  if(restCard) restCard.style.display='none';
+  if(dayNum<=0){sub.textContent='计划尚未开始';box.innerHTML='';return}
+  if(dayNum>PLAN_DAYS){sub.textContent='计划已完成';box.innerHTML='';return}
+  if(isRestDay(dayNum)){
+    sub.textContent = `第${dayNum}天 休息日`;
+    box.innerHTML='';
+    if(restCard) restCard.style.display='block';
+    return;
+  }
+  sub.textContent = `第${dayNum}天 · 选择今天的运动，完成后打勾`;
+
+  if(!DB.workouts[dayNum]) DB.workouts[dayNum] = {selected:null, done:false};
+
+  const today = DB.workouts[dayNum];
+  box.innerHTML = '';
+
+  WORKOUT_OPTIONS.forEach(opt=>{
+    const isSelected = today.selected===opt.id;
+    const div = document.createElement('div');
+    div.className = 'workout-simple-item' + (isSelected?' selected':'') + (isSelected&&today.done?' done':'');
+    div.innerHTML = `
+      <div class="wsi-radio">${isSelected?'<span class="dot-fill"></span>':''}</div>
+      <div class="wsi-icon">${opt.icon}</div>
+      <div class="wsi-info">
+        <div class="wsi-name">${opt.name}</div>
+        <div class="wsi-desc">${opt.desc}</div>
+      </div>
+      ${isSelected ? `<div class="wsi-check ${today.done?'checked':''}" data-id="${opt.id}">${today.done?'✓':''}</div>` : ''}
+    `;
+    // 点击选择运动
+    div.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('wsi-check')) return; // 打勾按钮单独处理
+      DB.workouts[dayNum].selected = opt.id;
+      saveData();
+      renderWorkoutList();
+      renderTodayPreview();
+    });
+    box.appendChild(div);
+  });
+
+  // 打勾按钮
+  box.querySelectorAll('.wsi-check').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      DB.workouts[dayNum].done = !DB.workouts[dayNum].done;
+      saveData();
+      renderWorkoutList();
+      renderTodayPreview();
+      // 同步今日清单
+      const key = todayKey();
+      if(DB.workouts[dayNum].done){
+        if(!DB.checklist[key]) DB.checklist[key]=[];
+        if(!DB.checklist[key].includes('workout')) DB.checklist[key].push('workout');
+      }else{
+        if(DB.checklist[key]) DB.checklist[key] = DB.checklist[key].filter(x=>x!=='workout');
+      }
+      saveData();
+      renderChecklist();
+    });
+  });
+}
+
+// ============ 体重 ============
+function renderWeight(){
+  const today = todayKey();
+  const todayW = DB.weights.find(w=>w.date===today);
+  document.getElementById('wToday').textContent = todayW? todayW.weight+'kg' : '—';
+  if(todayW){
+    const lost = (START_WEIGHT - todayW.weight).toFixed(1);
+    document.getElementById('wLost').textContent = (lost>0?'-':'+') + Math.abs(lost) + 'kg';
+    document.getElementById('wToGoal').textContent = Math.max(todayW.weight - GOAL_WEIGHT, 0).toFixed(1)+'kg';
+  }
+  document.getElementById('weightTime').value = todayW? todayW.time : '07:00';
+}
+
+function saveWeight(){
+  const w = parseFloat(document.getElementById('weightInput').value);
+  const t = document.getElementById('weightTime').value || '07:00';
+  if(!w || w<30 || w>150){toast('请输入正确体重');return}
+  const today = todayKey();
+  const idx = DB.weights.findIndex(x=>x.date===today);
+  if(idx>=0) DB.weights[idx] = {date:today, weight:w, time:t};
+  else DB.weights.push({date:today, weight:w, time:t});
+  DB.weights.sort((a,b)=>a.date<b.date?-1:1);
+  saveData();
+  renderWeight();
+  toast('体重已记录 ✓');
+}
+
+let weightChart=null;
+function drawWeightChart(){
+  const ctx = document.getElementById('weightChart');
+  if(!ctx) return;
+  const labels = DB.weights.map(w=>w.date.slice(5));
+  const data = DB.weights.map(w=>w.weight);
+  const goalLine = DB.weights.map(()=>GOAL_WEIGHT);
+  const startLine = DB.weights.map(()=>START_WEIGHT);
+  if(weightChart) weightChart.destroy();
+  weightChart = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        {label:'体重', data, borderColor:'#ff6b6b', backgroundColor:'rgba(255,107,107,0.1)', fill:true, tension:0.3, borderWidth:2, pointRadius:3},
+        {label:'目标', data:goalLine, borderColor:'#00b894', borderDash:[5,5], fill:false, pointRadius:0, borderWidth:1},
+        {label:'起始', data:startLine, borderColor:'#b2bec3', borderDash:[5,5], fill:false, pointRadius:0, borderWidth:1},
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:12}}},
+      scales:{
+        y:{min:Math.min(58,...data)-1, max:Math.max(70,...data)+1, ticks:{font:{size:10}, callback:v=>v+'kg'}}
+      }
+    }
+  });
+}
+
+// ============ 睡眠 ============
+// ============ 总览 ============
+function renderOverview(){
+  const dayNum = currentDayNum();
+  const doneDays = Math.min(Math.max(dayNum,0), PLAN_DAYS);
+  // 体重
+  const lastW = DB.weights[DB.weights.length-1];
+  document.getElementById('ovCurrent').textContent = lastW? lastW.weight+'kg' : '—';
+  if(lastW){
+    const lost = (START_WEIGHT - lastW.weight).toFixed(1);
+    document.getElementById('ovLost').textContent = (lost>0?'-':'+') + Math.abs(lost)+'kg';
+  }
+  // 运动统计
+  let wDays=0, wTotal=0, wDone=0;
+  let climbDays=0, ropeDays=0;
+  for(let d=1; d<=Math.min(dayNum,PLAN_DAYS); d++){
+    if(isRestDay(d)) continue;
+    wTotal++;
+    const ws = DB.workouts[d];
+    if(ws && ws.done){
+      wDays++;
+      wDone++;
+      if(ws.selected==='climb') climbDays++;
+      if(ws.selected==='rope') ropeDays++;
+    }
+  }
+  // 估算消耗：爬山约400kcal/次，跳绳约350kcal/次
+  const wCal = climbDays*400 + ropeDays*350;
+  document.getElementById('ovWorkoutDays').textContent = wDays;
+  document.getElementById('ovWorkoutMin').textContent = climbDays+ropeDays+'次';
+  document.getElementById('ovCalories').textContent = wCal + 'kcal';
+  document.getElementById('ovRate').textContent = wTotal? Math.round(wDone/wTotal*100)+'%' : '0%';
+
+  renderCalendar();
+  renderBadges(doneDays);
+  drawOverviewWeightChart();
+  drawWorkoutChart();
+}
+
+function renderCalendar(){
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+  const today = todayKey();
+  const start = DB.startDate || dateKey(START_DATE);
+  for(let d=1; d<=PLAN_DAYS; d++){
+    const date = new Date(start);
+    date.setDate(date.getDate()+d-1);
+    const dk = dateKey(date);
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell';
+    const ws = DB.workouts[d];
+    const isDone = ws && ws.done;
+    const isToday = dk===today;
+    if(isRestDay(d)) cell.classList.add('rest');
+    else if(isDone) cell.classList.add('done');
+    else if(isToday) cell.classList.add('today');
+    else if(d<currentDayNum()) cell.classList.add('miss');
+    else cell.classList.add('future');
+    cell.innerHTML = `<span class="cal-d">${d}</span><span class="cal-l">${date.getMonth()+1}/${date.getDate()}</span>`;
+    grid.appendChild(cell);
+  }
+}
+
+function renderBadges(doneDays){
+  const box = document.getElementById('badges');
+  box.innerHTML = BADGES.map(b=>{
+    const unlocked = b.cond(doneDays);
+    return `<div class="badge ${unlocked?'unlocked':''}"><span class="b-icon">${b.icon}</span><span class="b-name">${b.name}</span><div class="b-desc">${b.desc}</div></div>`;
+  }).join('');
+}
+
+let ovwChart=null, wktChart=null;
+function drawOverviewWeightChart(){
+  const ctx = document.getElementById('overviewWeightChart');
+  if(!ctx) return;
+  const labels = DB.weights.map(w=>w.date.slice(5));
+  const data = DB.weights.map(w=>w.weight);
+  const goalLine = DB.weights.map(()=>GOAL_WEIGHT);
+  if(ovwChart) ovwChart.destroy();
+  ovwChart = new Chart(ctx, {
+    type:'line',
+    data:{labels, datasets:[
+      {label:'体重', data, borderColor:'#ff6b6b', backgroundColor:'rgba(255,107,107,0.15)', fill:true, tension:0.3, borderWidth:2, pointRadius:4},
+      {label:'目标60kg', data:goalLine, borderColor:'#00b894', borderDash:[5,5], fill:false, pointRadius:0, borderWidth:1.5},
+    ]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},boxWidth:12}}}, scales:{y:{min:58,max:72,ticks:{font:{size:10},callback:v=>v+'kg'}}}}
+  });
+}
+
+function drawWorkoutChart(){
+  const ctx = document.getElementById('workoutChart');
+  if(!ctx) return;
+  const labels=[], dataClimb=[], dataRope=[];
+  for(let d=1; d<=Math.min(currentDayNum(),PLAN_DAYS); d++){
+    if(isRestDay(d)) continue;
+    labels.push('D'+d);
+    const ws = DB.workouts[d];
+    if(ws && ws.done){
+      dataClimb.push(ws.selected==='climb'?1:0);
+      dataRope.push(ws.selected==='rope'?1:0);
+    }else{
+      dataClimb.push(0);
+      dataRope.push(0);
+    }
+  }
+  if(wktChart) wktChart.destroy();
+  wktChart = new Chart(ctx, {
+    type:'bar',
+    data:{labels, datasets:[
+      {label:'爬山', data:dataClimb, backgroundColor:'#4ecdc4', borderRadius:4},
+      {label:'跳绳', data:dataRope, backgroundColor:'#ff6b6b', borderRadius:4},
+    ]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},boxWidth:12}}}, scales:{y:{beginAtZero:true,max:1,ticks:{font:{size:10},stepSize:1,callback:v=>v?'完成':''}}}}
+  });
+}
+
+// ============ 数据管理 ============
+function exportData(){
+  const blob = new Blob([JSON.stringify(DB,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `减脂数据_${todayKey()}.json`;
+  a.click();
+  toast('数据已导出');
+}
+
+function importData(){
+  document.getElementById('importFile').click();
+  document.getElementById('importFile').onchange = (e)=>{
+    const f = e.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = ()=>{
+      try{
+        DB = JSON.parse(r.result);
+        saveData();
+        initAll();
+        toast('数据已导入 ✓');
+      }catch(err){toast('导入失败：格式错误')}
+    };
+    r.readAsText(f);
+  };
+}
+
+function resetData(){
+  if(confirm('确定重置全部数据吗？此操作不可恢复！')){
+    localStorage.removeItem(STORE_KEY);
+    DB = loadData();
+    initAll();
+    toast('数据已重置');
+  }
+}
+
+// ============ 初始化 ============
+function initAll(){
+  initHeader();
+  renderChecklist();
+  renderTodayPreview();
+  renderWorkoutList();
+  renderWeight();
+}
+
+// 页面切换时重绘图表
+const origSwitch = switchTab;
+window.switchTab = function(name){
+  origSwitch(name);
+  if(name==='body'){setTimeout(()=>{drawWeightChart()},100)}
+  if(name==='overview'){setTimeout(()=>{drawOverviewWeightChart();drawWorkoutChart()},100)}
+};
+
+initAll();
+</script>
+</body>
+</html>
